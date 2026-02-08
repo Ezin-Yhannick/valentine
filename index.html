@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pour Toi, Mon Cœur</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Quicksand:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background: linear-gradient(135deg, #fff5f5 0%, #fed7e2 100%);
+            overflow-x: hidden;
+            height: 100vh;
+            margin: 0;
+        }
+        .font-romantic {
+            font-family: 'Dancing Script', cursive;
+        }
+        .fade-in {
+            animation: fadeIn 1.5s ease-out forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .floating-hearts {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+        .page {
+            display: none;
+            z-index: 10;
+            position: relative;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            min-height: 100vh;
+        }
+        .page.active {
+            display: flex;
+        }
+        #btn-no {
+            transition: all 0.2s ease;
+            position: relative;
+            touch-action: none;
+        }
+    </style>
+</head>
+<body class="flex items-center justify-center">
+
+    <div class="floating-hearts" id="hearts-container"></div>
+
+    <!-- PAGE 1: LES EXCUSES -->
+    <div id="page1" class="page active p-6 text-center max-w-2xl fade-in">
+        <h1 class="text-4xl md:text-5xl font-romantic text-pink-600 mb-8">Pardon du fond du cœur...</h1>
+        <div class="bg-white/60 backdrop-blur-md p-8 rounded-3xl shadow-xl border border-white/40">
+            <p class="text-lg text-gray-700 leading-relaxed mb-6 italic">
+                "Mon amour, je sais que parfois mes mots ou mes actes ont pu assombrir la lumière de ton âme si précieuse. Toi qui ressens chaque chose avec une telle profondeur, je regrette infiniment d'avoir été la source d'une peine, même infime."
+            </p>
+            <p class="text-lg text-gray-700 leading-relaxed mb-8">
+                Je promets de mieux protéger ton cœur, de chérir ta sensibilité et d'être le refuge que tu mérites. Me pardonnes-tu de ne pas avoir toujours été à la hauteur de ce que nous sommes ?
+            </p>
+            <button onclick="nextPage(2)" class="bg-pink-500 hover:bg-pink-600 text-white px-8 py-3 rounded-full shadow-lg transition-transform hover:scale-105 font-medium">
+                Je t'écoute...
+            </button>
+        </div>
+    </div>
+
+    <!-- PAGE 2: DÉCLARATION D'AMOUR -->
+    <div id="page2" class="page p-6 text-center max-w-2xl fade-in">
+        <h1 class="text-4xl md:text-5xl font-romantic text-pink-600 mb-8">Ce que je ressens pour toi</h1>
+        <div class="bg-white/60 backdrop-blur-md p-8 rounded-3xl shadow-xl border border-white/40">
+            <p class="text-lg text-gray-700 leading-relaxed mb-6">
+                T'aimer est la plus belle évidence de ma vie. Ta façon de voir le monde, ta tendresse infinie et même tes doutes font de toi une femme exceptionnelle.
+            </p>
+            <p class="text-xl font-romantic text-pink-500 mb-8">
+                Tu es ma boussole, ma paix, et mon plus beau voyage. Mon amour pour toi ne cesse de grandir, chaque seconde davantage.
+            </p>
+            <button onclick="nextPage(3)" class="bg-pink-500 hover:bg-pink-600 text-white px-8 py-3 rounded-full shadow-lg transition-transform hover:scale-105 font-medium">
+                Et pour la suite ?
+            </button>
+        </div>
+    </div>
+
+    <!-- PAGE 3: LA DEMANDE -->
+    <div id="page3" class="page p-6 text-center max-w-2xl fade-in">
+        <h1 class="text-4xl md:text-6xl font-romantic text-pink-600 mb-10">Veux-tu être ma Valentine ?</h1>
+        <div class="flex flex-col md:flex-row items-center justify-center gap-8 w-full relative h-40">
+            <button onclick="celebrate()" class="bg-green-500 hover:bg-green-600 text-white px-12 py-4 rounded-full shadow-xl text-xl font-bold transition-all hover:scale-110 z-20">
+                OUI !
+            </button>
+            <button id="btn-no" class="bg-gray-400 text-white px-12 py-4 rounded-full shadow-xl text-xl font-bold z-10">
+                Non
+            </button>
+        </div>
+    </div>
+
+    <!-- PAGE FINALE -->
+    <div id="page-final" class="page p-6 text-center fade-in">
+        <h1 class="text-5xl md:text-7xl font-romantic text-pink-600 mb-6">Merci mon amour ! ❤️</h1>
+        <p class="text-2xl text-pink-500 italic">Je vais faire de ce 14 février un moment inoubliable pour nous deux.</p>
+        <div class="mt-8 text-6xl animate-bounce">💍🌹✨</div>
+    </div>
+
+    <script>
+        function nextPage(num) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.getElementById('page' + num).classList.add('active');
+        }
+
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.innerHTML = '❤️';
+            heart.style.position = 'absolute';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.top = '100vh';
+            heart.style.fontSize = (Math.random() * 20 + 10) + 'px';
+            heart.style.opacity = Math.random();
+            heart.style.transform = `rotate(${Math.random() * 360}deg)`;
+            heart.style.transition = `top ${Math.random() * 3 + 2}s linear, opacity 2s`;
+            
+            document.getElementById('hearts-container').appendChild(heart);
+            
+            setTimeout(() => {
+                heart.style.top = '-10vh';
+            }, 100);
+            
+            setTimeout(() => {
+                heart.remove();
+            }, 5000);
+        }
+
+        setInterval(createHeart, 300);
+
+        const btnNo = document.getElementById('btn-no');
+        
+        const moveButton = () => {
+            // Empêcher le bouton de sortir de l'écran visible
+            const padding = 50;
+            const x = Math.random() * (window.innerWidth - btnNo.offsetWidth - padding * 2) + padding;
+            const y = Math.random() * (window.innerHeight - btnNo.offsetHeight - padding * 2) + padding;
+            
+            btnNo.style.position = 'fixed';
+            btnNo.style.left = x + 'px';
+            btnNo.style.top = y + 'px';
+        };
+
+        // Évitement pour la souris
+        btnNo.addEventListener('mouseover', moveButton);
+        
+        // Évitement pour le clic (au cas où)
+        btnNo.addEventListener('click', (e) => {
+            e.preventDefault();
+            moveButton();
+        });
+        
+        // Évitement pour le tactile
+        btnNo.addEventListener('touchstart', (e) => {
+            e.preventDefault();
+            moveButton();
+        });
+
+        function celebrate() {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.getElementById('page-final').classList.add('active');
+            
+            // Explosion de cœurs au milieu
+            for(let i=0; i<70; i++) {
+                setTimeout(createHeart, i * 30);
+            }
+        }
+    </script>
+</body>
+</html>
